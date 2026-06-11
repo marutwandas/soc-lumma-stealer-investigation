@@ -1,0 +1,22 @@
+# Suspicious Domains Identified
+
+# Format: Domain | Type | First Seen | Notes | Confidence
+
+# ---------------------------------------------------------
+
+whitepepper.su | C2 Infrastructure | 2026-01-27 23:05:00 UTC | Resolved to 153.92.1.49 and associated with Lumma Stealer HTTP POST traffic | HIGH
+
+msftconnecttest.com | Legitimate Microsoft Connectivity Check | 2026-01-27 23:01:12 UTC | Standard Windows network connectivity verification traffic | LOW
+
+dns.msftncsi.com | Legitimate Microsoft NCSI Domain | 2026-01-27 23:01:15 UTC | Windows network status indicator traffic | LOW
+
+ocsp.digicert.com | Certificate Validation | 2026-01-27 23:02:44 UTC | Normal OCSP certificate validation traffic | LOW
+
+# Analysis Notes
+
+* The domain `whitepepper.su` was identified as the primary suspicious domain during DNS and HTTP analysis.
+* The domain resolved to the external IP address `153.92.1.49`.
+* HTTP POST communication between `10.1.21.58` and `whitepepper.su` matched the IDS alert:
+  `ET MALWARE Lumma Stealer Victim Fingerprinting Activity`
+* Traffic behavior strongly suggests command-and-control (C2) communication associated with Lumma Stealer malware.
+* Remaining observed domains were consistent with legitimate Windows operating system and certificate validation activity.

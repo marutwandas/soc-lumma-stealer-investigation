@@ -1,0 +1,24 @@
+# Malicious IP Addresses Identified
+
+# Format: IP | Country | ASN | Description | Confidence
+
+# -------------------------------------------------------
+
+153.92.1.49 | DE | AS214996 | Suspected Lumma Stealer C2 server observed communicating over HTTP POST traffic on TCP port 80 | HIGH
+
+10.1.21.58 | Internal LAN | WIN11OFFICE | Infected Windows workstation communicating with malicious infrastructure | HIGH
+
+10.1.21.2 | Internal LAN | WIN11OFFICE Domain Controller | Internal DNS and Active Directory server observed handling authentication traffic | LOW
+
+# Analysis Notes
+
+* The external IP address `153.92.1.49` was identified as the primary suspicious host during traffic analysis.
+* HTTP POST communication was observed between `10.1.21.58` and `153.92.1.49`.
+* DNS analysis linked the suspicious IP to the domain `whitepepper.su`.
+* IDS alert triggered:
+  `ET MALWARE Lumma Stealer Victim Fingerprinting Activity`
+* Traffic patterns strongly indicate command-and-control communication associated with Lumma Stealer malware.
+* The infected endpoint was identified as `DESKTOP-ES9F3ML`.
+* Associated authenticated user account:
+  `WIN11OFFICE\gwyatt`
+* No additional confirmed malicious external IP addresses were identified during the analyzed capture window.

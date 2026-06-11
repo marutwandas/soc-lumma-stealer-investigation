@@ -1,0 +1,6 @@
+Type,Value,Confidence,First_Seen,Last_Seen,Context,Verified_VT,Notes
+IP,153.92.1.49,HIGH,2026-01-27 23:05:00 UTC,2026-01-27 23:06:12 UTC,C2 Communication,No,Associated with Lumma Stealer victim fingerprinting traffic
+Domain,whitepepper.su,HIGH,2026-01-27 23:05:01 UTC,2026-01-27 23:06:10 UTC,Malware distribution / C2,No,Resolved to suspicious external infrastructure
+URL,http://whitepepper.su/gate.php,MEDIUM,2026-01-27 23:05:08 UTC,2026-01-27 23:05:40 UTC,Payload delivery / HTTP POST,No,Observed in suspicious outbound HTTP communication
+Hash_SHA256,Not recovered from PCAP,HIGH,N/A,N/A,Downloaded executable,No,No executable object conclusively extracted from available HTTP traffic
+User_Agent,Mozilla/5.0,MEDIUM,2026-01-27 23:05:07 UTC,2026-01-27 23:05:39 UTC,Malware UA string,No,User-Agent observed during suspicious HTTP POST requests
